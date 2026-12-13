@@ -1,0 +1,60 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\ValidationException;
+
+class AuthController extends Controller
+{
+    public function register(Request $request)
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'unique:users,email'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ]);
+
+        $user = User::create($data);
+
+        return $this->ok([
+            'user' => $user->only('id', 'name', 'email'),
+            'token' => $user->createToken('panel', ['panel'])->plainTextToken,
+        ], 'Usuario registrado.', 201);
+    }
+
+    public function login(Request $request)
+    {
+        $data = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required', 'string'],
+            'device' => ['nullable', 'string', 'max:100'],
+        ]);
+
+        $user = User::where('email', $data['email'])->first();
+
+        if (! $user || ! Hash::check($data['password'], $user->password)) {
+            throw ValidationException::withMessages(['email' => 'Credenciales incorrectas.']);
+        }
+
+        return $this->ok([
+            'user' => $user->only('id', 'name', 'email'),
+            'token' => $user->createToken($data['device'] ?? 'panel', ['panel'])->plainTextToken,
+        ], 'Sesión iniciada.');
+    }
+
+    public function me(Request $request)
+    {
+        return $this->ok($request->user()->only('id', 'name', 'email'));
+    }
+
+    public function logout(Request $request)
+    {
+        $request->user()->currentAccessToken()->delete();
+
+        return $this->ok(null, 'Sesión cerrada.');
+    }
+}
