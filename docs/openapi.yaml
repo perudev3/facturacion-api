@@ -21,8 +21,8 @@ info:
 servers:
   - url: http://127.0.0.1:8000/api
     description: Local
-  - url: https://api.tudominio.com/api
-    description: Producción (cambia por tu dominio)
+  - url: https://contectservicios-com.us.stackstaging.com/facturacion-api/api
+    description: Hosting StackCP (instalación en subdirectorio)
 tags:
   - name: Autenticación
   - name: Empresas (panel)
@@ -302,13 +302,13 @@ paths:
         - { name: external_id, in: query, schema: { type: string } }
         - { name: per_page, in: query, schema: { type: integer, maximum: 100 } }
       responses: { "200": { description: Página de comprobantes } }
-  /v1/documents/find/{tipo}/{numero}:
+  /v1/documents/find/{type}/{number}:
     get:
       tags: [Comprobantes]
       summary: Buscar por número (ej. 01 / F001-25)
       parameters:
-        - { name: tipo, in: path, required: true, schema: { type: string } }
-        - { name: numero, in: path, required: true, schema: { type: string } }
+        - { name: type, in: path, required: true, schema: { type: string, enum: ["01","03","07","08"] } }
+        - { name: number, in: path, required: true, schema: { type: string } }
       responses: { "200": { description: OK }, "404": { $ref: "#/components/responses/NotFound" } }
   /v1/documents/{document}:
     parameters: [{ $ref: "#/components/parameters/DocId" }]
@@ -401,6 +401,12 @@ paths:
       tags: [Resúmenes y bajas]
       summary: Consultar ticket de la baja
       parameters: [{ name: voided, in: path, required: true, schema: { type: string, format: uuid } }]
+      responses: { "200": { description: OK } }
+  /catalogs:
+    get:
+      tags: [Catálogos]
+      security: []
+      summary: Listar catálogos SUNAT disponibles
       responses: { "200": { description: OK } }
   /catalogs/{name}:
     get:
