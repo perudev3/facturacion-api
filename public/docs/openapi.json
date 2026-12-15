@@ -8,11 +8,7 @@
   "servers": [
     {
       "url": "https://contectservicios-com.us.stackstaging.com/facturacion-api/api",
-      "description": "Hosting StackCP (API publicada en /facturacion-api)"
-    },
-    {
-      "url": "http://127.0.0.1:8000/api",
-      "description": "Local"
+      "description": "Hosting StackCP"
     }
   ],
   "tags": [
