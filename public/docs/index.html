@@ -13,14 +13,22 @@
 <script>
   window.onload = () => {
     window.ui = SwaggerUIBundle({
-      url: 'openapi.json',
+      url: '/facturacion-api/docs/openapi.json?v=20261215-2',
       dom_id: '#swagger-ui',
       deepLinking: true,
       persistAuthorization: true,
       docExpansion: 'list',
       tryItOutEnabled: true,
       // El servidor por defecto es el mismo donde está publicada la documentación
-      requestInterceptor: (req) => req,
+      requestInterceptor: (req) => {
+        // Fuerza el prefijo de instalación cuando Swagger conserva un servidor antiguo.
+        const apiBase = window.location.origin + '/facturacion-api/api';
+        const currentOrigin = window.location.origin;
+        if (req.url && req.url.startsWith(currentOrigin + '/api/')) {
+          req.url = req.url.replace(currentOrigin + '/api/', apiBase + '/');
+        }
+        return req;
+      },
     });
   };
 </script>
