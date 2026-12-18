@@ -6,11 +6,6 @@ info:
     API REST multiempresa para emitir **facturas, boletas, notas de crédito/débito, guías de remisión,
     resúmenes diarios y comunicaciones de baja** (UBL 2.1) usando Greenter.
 
-    ## Autenticación
-    Hay dos tipos de token (Bearer):
-    * **Token de usuario** (`/auth/login`): administra empresas, certificados, series y tokens. Rutas `/companies/...`.
-    * **Token de empresa** (`/companies/{id}/tokens`): lo usan tus sistemas (POS, web, app móvil, ERP) para emitir. Rutas `/v1/...`.
-
     ## Flujo típico
     1. Login → crear empresa → subir certificado → crear series → crear token de empresa.
     2. Desde tu sistema: `POST /v1/invoices` (o `receipts`, etc.) con el token de empresa.
@@ -24,7 +19,6 @@ servers:
   - url: https://contectservicios-com.us.stackstaging.com/facturacion-api/api
     description: Hosting StackCP (instalación en subdirectorio)
 tags:
-  - name: Autenticación
   - name: Empresas (panel)
   - name: Emisión
   - name: Comprobantes
@@ -164,26 +158,6 @@ components:
     DocId: { name: document, in: path, required: true, schema: { type: string, format: uuid } }
     CompanyId: { name: company, in: path, required: true, schema: { type: integer } }
 paths:
-  /auth/register:
-    post:
-      tags: [Autenticación]
-      security: []
-      summary: Registrar usuario del panel
-      requestBody:
-        required: true
-        content: { application/json: { schema: { type: object, required: [name, email, password, password_confirmation], properties: { name: { type: string }, email: { type: string }, password: { type: string }, password_confirmation: { type: string } } } } }
-      responses: { "201": { description: Usuario y token }, "422": { $ref: "#/components/responses/Validation" } }
-  /auth/login:
-    post:
-      tags: [Autenticación]
-      security: []
-      summary: Iniciar sesión (token de usuario)
-      requestBody:
-        required: true
-        content: { application/json: { schema: { type: object, required: [email, password], properties: { email: { type: string, example: admin@demo.pe }, password: { type: string, example: password } } } } }
-      responses: { "200": { description: Token de usuario }, "422": { $ref: "#/components/responses/Validation" } }
-  /auth/me:
-    get: { tags: [Autenticación], security: [{ userToken: [] }], summary: Usuario actual, responses: { "200": { description: OK } } }
   /companies:
     get: { tags: [Empresas (panel)], security: [{ userToken: [] }], summary: Listar mis empresas, responses: { "200": { description: OK } } }
     post:
