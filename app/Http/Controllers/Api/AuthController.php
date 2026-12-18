@@ -26,6 +26,24 @@ class AuthController extends Controller
         ], 'Usuario registrado.', 201);
     }
 
+    public function index()
+    {
+        return $this->ok(User::query()->select('id', 'name', 'email', 'created_at')->latest()->get());
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ]);
+
+        $user = User::create($data);
+
+        return $this->ok($user->only('id', 'name', 'email', 'created_at'), 'Usuario del panel creado correctamente.', 201);
+    }
+
     public function login(Request $request)
     {
         $data = $request->validate([
