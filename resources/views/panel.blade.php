@@ -16,6 +16,102 @@
 .modal-backdrop{position:fixed;inset:0;background:#101a2d88;z-index:50;display:grid;place-items:center;padding:20px}.modal{background:#fff;border-radius:18px;width:min(680px,100%);max-height:90vh;overflow:auto;box-shadow:0 30px 90px #0003}.modal.wide{width:min(900px,100%)}.modal-head{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h3{margin:0;font-size:17px}.modal-body{padding:22px 24px}.modal-foot{padding:16px 24px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:9px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.form-grid .full{grid-column:1/-1}.close-x{border:0;background:#f1f3f7;width:30px;height:30px;border-radius:9px;font-size:18px;color:#66738a}.alert{padding:12px 14px;border-radius:10px;font-size:12px;margin-bottom:14px;background:#edf3ff;color:#3857ad}.alert.error{background:#fff0f0;color:#b13d48}.alert.success{background:#e8f7ef;color:#177c58}.item-row{display:grid;grid-template-columns:2fr .65fr .9fr .8fr 32px;gap:8px;align-items:end;margin-bottom:8px}.item-row input,.item-row select{width:100%;padding:9px;border:1px solid #dfe5ee;border-radius:9px;min-width:0}.totals{margin-left:auto;width:min(300px,100%);padding:14px;background:#f7f9fc;border-radius:12px}.total-line{display:flex;justify-content:space-between;padding:4px 0;font-size:12px}.total-line.final{font-size:16px;font-weight:850;border-top:1px solid #dfe5ee;margin-top:6px;padding-top:10px}.toast{position:fixed;right:24px;bottom:24px;background:#17243a;color:#fff;padding:13px 17px;border-radius:11px;box-shadow:var(--shadow);z-index:100;font-size:12px;max-width:360px}.toast.error{background:#a93441}.mobile-menu{display:none}
 @media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.company-grid{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}}
 @media(max-width:760px){.login-shell{grid-template-columns:1fr}.login-art{display:none}.login-pane{min-height:100vh}.sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.topbar{height:68px;padding:0 17px}.mobile-menu{display:inline-flex}.content{padding:22px 16px}.stats{gap:10px}.stat{padding:14px}.stat-value{font-size:23px}.company-grid{grid-template-columns:1fr}.page-head{align-items:flex-start;flex-direction:column}.top-actions .env-pill{display:none}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.item-row{grid-template-columns:1fr 1fr}.item-row .desc{grid-column:1/-1}.modal-body{padding:18px}.modal-head,.modal-foot{padding:16px 18px}}
+
+/* FISCORA · responsive visual refinements */
+html{width:100%;min-width:320px;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{width:100%;min-width:320px;overflow-x:hidden}
+img,svg,video,canvas{max-width:100%;height:auto}
+button,input,select,textarea{max-width:100%}
+.main,.content,.panel,.company-card,.stat,.modal,.modal-body,.login-pane{min-width:0}
+.brand-logo{height:auto;object-fit:contain}
+.table-wrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.table-wrap table{min-width:680px}
+.modal-backdrop{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.modal{width:min(680px,calc(100vw - 32px));max-width:100%}
+.modal.wide{width:min(900px,calc(100vw - 32px))}
+.field input,.field select,.field textarea,.toolbar input,.toolbar select,.item-row input,.item-row select{width:100%;min-width:0}
+.form-grid>*{min-width:0}
+.item-row>*{min-width:0}
+.page-head>*{min-width:0}
+.company-card,.panel,.stat{overflow-wrap:anywhere}
+.topbar{min-width:0;gap:12px}
+.topbar>div:first-child{min-width:0}
+.topbar h1{overflow-wrap:anywhere}
+.top-actions{flex-shrink:0}
+@media(max-width:1100px){
+ .main{margin-left:0}
+ .sidebar{box-shadow:18px 0 45px #0b18352b}
+ .content{padding:24px}
+ .company-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .columns{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+ .topbar{height:auto;min-height:66px;padding:12px 14px;align-items:center}
+ .topbar>div:first-child{gap:9px}
+ .topbar h1{font-size:17px;line-height:1.2}
+ .crumb{font-size:10px}
+ .top-actions{gap:6px}
+ .content{padding:18px 13px}
+ .page-head{gap:12px;margin-bottom:17px}
+ .page-head h2{font-size:20px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stat{padding:13px}
+ .stat-value{font-size:22px}
+ .company-grid{grid-template-columns:minmax(0,1fr)}
+ .panel{padding:15px}
+ .panel-head{gap:10px;flex-wrap:wrap}
+ .toolbar{align-items:stretch}
+ .toolbar input,.toolbar select{flex:1 1 145px;min-width:0}
+ .toolbar .grow{flex:1 1 100%}
+ .tabs{gap:0}
+ .tab{padding:10px 11px}
+ .detail-head{align-items:flex-start;flex-wrap:wrap}
+ .modal-backdrop{place-items:start center;padding:12px}
+ .modal,.modal.wide{width:100%;max-height:calc(100dvh - 24px);border-radius:14px}
+ .modal-body{padding:15px}
+ .modal-head,.modal-foot{padding:14px 15px}
+ .modal-foot{flex-wrap:wrap}
+ .modal-foot .btn{flex:1 1 auto}
+ .form-grid{grid-template-columns:minmax(0,1fr)}
+ .form-grid .full{grid-column:auto}
+ .item-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .item-row .desc{grid-column:1/-1}
+ .totals{width:100%}
+ .toast{left:12px;right:12px;bottom:12px;max-width:none}
+ .login-pane{padding:24px 18px}
+ .login-card h2{font-size:25px}
+}
+@media(max-width:480px){
+ .topbar{padding:10px 11px}
+ .topbar h1{font-size:15px}
+ .top-actions .btn{padding:7px 9px;font-size:11px}
+ .content{padding:15px 10px}
+ .stats{gap:8px}
+ .stat{padding:11px}
+ .stat-top{font-size:10px;gap:5px}
+ .stat-icon{width:29px;height:29px}
+ .stat-value{font-size:20px}
+ .stat-foot{font-size:10px}
+ .panel{padding:12px}
+ .page-head h2{font-size:18px}
+ .btn{padding:9px 11px}
+ .btn-sm{padding:7px 9px}
+ .item-row{grid-template-columns:minmax(0,1fr)}
+ .item-row .desc{grid-column:auto}
+ .modal-backdrop{padding:7px}
+ .modal,.modal.wide{max-height:calc(100dvh - 14px)}
+ .modal-head h3{font-size:15px}
+ .modal-body{padding:12px}
+ .modal-foot{padding:12px}
+ .login-card{width:100%}
+ .login-card h2{font-size:23px}
+ .brand-logo{max-width:220px}
+}
+@media(hover:none){
+ .btn-primary:hover,.company-card:hover{transform:none}
+}
+
 </style>
 </head>
 <body>
