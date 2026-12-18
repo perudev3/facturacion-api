@@ -37,7 +37,7 @@ class SeriesResolver
         }
 
         $prefix = $type->seriePrefix($affected);
-        if (! str_starts_with($serie, $prefix)) {
+        if (! str_starts_with(strtoupper($series->serie), $prefix)) {
             throw new BillingException("La serie de {$type->label()} debe empezar con '{$prefix}'.");
         }
 
