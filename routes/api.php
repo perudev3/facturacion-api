@@ -40,6 +40,7 @@ Route::middleware(['auth:sanctum', 'panel'])->group(function () {
     Route::middleware('superadmin')->prefix('admin')->group(function () {
         Route::get('users', [AuthController::class, 'index']);
         Route::post('users', [AuthController::class, 'store']);
+        Route::put('users/{user}/password', [AuthController::class, 'updatePanelUser']);
     });
 
     Route::apiResource('companies', CompanyController::class);
