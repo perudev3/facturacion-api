@@ -55,10 +55,32 @@ class SeriesController extends Controller
         CompanyController::authorizeCompany($request, $company);
         abort_unless($series->company_id === $company->id, 404);
 
-        $data = $request->safe()->only(['active', 'correlativo']);
+        $data = $request->safe()->only(['active', 'correlativo', 'source_alias']);
 
         if (isset($data['correlativo']) && $data['correlativo'] < $series->correlativo) {
             abort(422, 'No puedes retroceder el correlativo: generaría números duplicados.');
+        }
+
+        if (array_key_exists('source_alias', $data)) {
+            $alias = $data['source_alias'] !== null && trim($data['source_alias']) !== ''
+                ? strtoupper(trim($data['source_alias']))
+                : null;
+
+            if ($alias !== null) {
+                abort_if($alias === strtoupper($series->serie), 422, 'La serie de origen debe ser distinta de la serie SUNAT.');
+
+                $collision = $company->series()
+                    ->where('document_type', $series->document_type)
+                    ->where('id', '!=', $series->id)
+                    ->where(function ($query) use ($alias) {
+                        $query->where('serie', $alias)->orWhere('source_alias', $alias);
+                    })
+                    ->exists();
+
+                abort_if($collision, 422, 'La serie de origen ya está registrada como serie o alias para ese tipo de comprobante.');
+            }
+
+            $data['source_alias'] = $alias;
         }
 
         $series->update($data);
