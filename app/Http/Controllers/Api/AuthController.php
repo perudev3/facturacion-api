@@ -44,6 +44,20 @@ class AuthController extends Controller
         return $this->ok($user->only('id', 'name', 'email', 'created_at'), 'Usuario del panel creado correctamente.', 201);
     }
 
+    public function updatePanelUser(Request $request, User $user)
+    {
+        abort_if(strtolower((string) $user->email) === 'peru.dev3@gmail.com', 403, 'La cuenta superadministradora no se puede modificar desde este módulo.');
+
+        $data = $request->validate([
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ]);
+
+        $user->password = $data['password'];
+        $user->save();
+
+        return $this->ok($user->only('id', 'name', 'email'), 'Contraseña del usuario actualizada correctamente.');
+    }
+
     public function login(Request $request)
     {
         $data = $request->validate([
