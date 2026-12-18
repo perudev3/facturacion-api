@@ -2,12 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => response()->json([
-    'name' => config('app.name'),
-    'description' => 'API de facturación electrónica SUNAT (UBL 2.1) con Greenter',
-    'docs' => url('/docs'),
-    'health' => url('/up'),
-]));
+// Panel visual de administración. La API REST mantiene sus rutas y middleware en routes/api.php.
+Route::view('/', 'panel')->name('panel.home');
+Route::view('/panel', 'panel')->name('panel.index');
 
-// Swagger UI (archivos en public/docs)
+// Swagger UI continúa disponible para integraciones técnicas.
 Route::redirect('/docs', '/docs/index.html');
