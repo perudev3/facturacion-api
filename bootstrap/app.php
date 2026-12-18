@@ -3,6 +3,7 @@
 use App\Exceptions\BillingException;
 use App\Http\Middleware\EnsureCompanyToken;
 use App\Http\Middleware\EnsureUserToken;
+use App\Http\Middleware\EnsureSuperAdmin;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Application;
@@ -22,6 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'company' => EnsureCompanyToken::class,
             'panel' => EnsureUserToken::class,
+            'superadmin' => EnsureSuperAdmin::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
