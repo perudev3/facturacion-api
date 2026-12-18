@@ -21,7 +21,6 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 Route::prefix('auth')->middleware('throttle:10,1')->group(function () {
-    Route::post('register', [AuthController::class, 'register']);
     Route::post('login', [AuthController::class, 'login']);
 });
 
@@ -37,6 +36,11 @@ Route::get('catalogs/{name}', [CatalogController::class, 'show']);
 Route::middleware(['auth:sanctum', 'panel'])->group(function () {
     Route::get('auth/me', [AuthController::class, 'me']);
     Route::post('auth/logout', [AuthController::class, 'logout']);
+
+    Route::middleware('superadmin')->prefix('admin')->group(function () {
+        Route::get('users', [AuthController::class, 'index']);
+        Route::post('users', [AuthController::class, 'store']);
+    });
 
     Route::apiResource('companies', CompanyController::class);
     Route::post('companies/{company}/logo', [CompanyController::class, 'uploadLogo']);
