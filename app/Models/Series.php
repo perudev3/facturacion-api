@@ -9,7 +9,7 @@ class Series extends Model
 {
     protected $table = 'series';
 
-    protected $fillable = ['branch_id', 'document_type', 'serie', 'correlativo', 'active'];
+    protected $fillable = ['branch_id', 'document_type', 'serie', 'source_alias', 'correlativo', 'active'];
 
     protected function casts(): array
     {

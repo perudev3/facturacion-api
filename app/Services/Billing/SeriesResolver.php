@@ -22,7 +22,9 @@ class SeriesResolver
         $series = Series::query()
             ->where('company_id', $company->id)
             ->where('document_type', $type->value)
-            ->where('serie', $serie)
+            ->where(function ($query) use ($serie) {
+                $query->where('serie', $serie)->orWhere('source_alias', $serie);
+            })
             ->lockForUpdate()
             ->first();
 

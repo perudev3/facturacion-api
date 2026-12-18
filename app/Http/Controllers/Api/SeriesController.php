@@ -23,9 +23,21 @@ class SeriesController extends Controller
 
         $data = $request->validated();
         $data['serie'] = strtoupper($data['serie']);
+        $data['source_alias'] = isset($data['source_alias']) && trim($data['source_alias']) !== ''
+            ? strtoupper(trim($data['source_alias']))
+            : null;
 
         abort_unless($company->branches()->whereKey($data['branch_id'])->exists(), 422, 'El establecimiento no pertenece a la empresa.');
-        abort_if($company->series()->where('document_type', $data['document_type'])->where('serie', $data['serie'])->exists(), 422, 'La serie ya existe para ese tipo de comprobante.');
+        $sameType = $company->series()->where('document_type', $data['document_type']);
+        abort_if((clone $sameType)->where(function ($query) use ($data) {
+            $query->where('serie', $data['serie']);
+            if ($data['source_alias']) $query->orWhere('source_alias', $data['serie']);
+        })->exists(), 422, 'La serie SUNAT ya está registrada como serie o alias para ese tipo de comprobante.');
+        if ($data['source_alias']) {
+            abort_if((clone $sameType)->where(function ($query) use ($data) {
+                $query->where('serie', $data['source_alias'])->orWhere('source_alias', $data['source_alias']);
+            })->exists(), 422, 'La serie de origen ya está registrada para ese tipo de comprobante.');
+        }
 
         $expected = ['01' => 'F', '03' => 'B', '09' => 'T'][$data['document_type']] ?? null;
         abort_if($expected && ! str_starts_with($data['serie'], $expected), 422, "La serie para el tipo {$data['document_type']} debe empezar con {$expected}.");
