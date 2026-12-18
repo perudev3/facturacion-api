@@ -54,8 +54,9 @@ class AuthController extends Controller
 
         $user->password = $data['password'];
         $user->save();
+        $user->tokens()->delete();
 
-        return $this->ok($user->only('id', 'name', 'email'), 'Contraseña del usuario actualizada correctamente.');
+        return $this->ok($user->only('id', 'name', 'email'), 'Contraseña actualizada. Se cerraron las sesiones anteriores del usuario.');
     }
 
     public function login(Request $request)
