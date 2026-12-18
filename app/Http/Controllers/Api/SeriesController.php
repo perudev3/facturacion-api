@@ -34,6 +34,7 @@ class SeriesController extends Controller
             if ($data['source_alias']) $query->orWhere('source_alias', $data['serie']);
         })->exists(), 422, 'La serie SUNAT ya está registrada como serie o alias para ese tipo de comprobante.');
         if ($data['source_alias']) {
+            abort_if($data['source_alias'] === $data['serie'], 422, 'La serie de origen debe ser distinta de la serie SUNAT.');
             abort_if((clone $sameType)->where(function ($query) use ($data) {
                 $query->where('serie', $data['source_alias'])->orWhere('source_alias', $data['source_alias']);
             })->exists(), 422, 'La serie de origen ya está registrada para ese tipo de comprobante.');
