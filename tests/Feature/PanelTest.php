@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -9,41 +10,35 @@ class PanelTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_register_create_company_series_and_token(): void
+    private function panelToken(string $email = 'peru.dev3@gmail.com'): string
     {
-        $token = $this->postJson('/api/auth/register', [
-            'name' => 'Samuel', 'email' => 'samuel@test.pe', 'password' => 'secret123', 'password_confirmation' => 'secret123',
-        ])->assertCreated()->json('data.token');
-
-        $company = $this->withToken($token)->postJson('/api/companies', [
-            'ruc' => '20100047218', 'razon_social' => 'MI EMPRESA SAC', 'ubigeo' => '200101',
-            'departamento' => 'PIURA', 'provincia' => 'PIURA', 'distrito' => 'PIURA', 'direccion' => 'AV. GRAU 1',
-        ])->assertCreated()->json('data');
-
-        $branchId = $this->withToken($token)->getJson("/api/companies/{$company['id']}/branches")->json('data.0.id');
-
-        $this->withToken($token)->postJson("/api/companies/{$company['id']}/series", [
-            'branch_id' => $branchId, 'document_type' => '01', 'serie' => 'F001',
-        ])->assertCreated();
-
-        $this->withToken($token)->postJson("/api/companies/{$company['id']}/series", [
-            'branch_id' => $branchId, 'document_type' => '01', 'serie' => 'B001',
-        ])->assertStatus(422);
-
-        $this->withToken($token)->postJson("/api/companies/{$company['id']}/tokens", ['name' => 'POS Caja 1'])
-            ->assertCreated()->assertJsonStructure(['data' => ['token']]);
+        $user = User::factory()->create(['email' => $email]);
+        return $user->createToken('panel', ['panel'])->plainTextToken;
     }
 
-    public function test_invalid_ruc_is_rejected(): void
+    public function test_public_registration_is_disabled(): void
     {
-        $token = $this->postJson('/api/auth/register', [
-            'name' => 'A', 'email' => 'a@test.pe', 'password' => 'secret123', 'password_confirmation' => 'secret123',
-        ])->json('data.token');
+        $this->postJson('/api/auth/register', [
+            'name' => 'Intruso', 'email' => 'intruso@test.pe',
+            'password' => 'secret123', 'password_confirmation' => 'secret123',
+        ])->assertNotFound();
+    }
 
-        $this->withToken($token)->postJson('/api/companies', [
-            'ruc' => '20100047219', 'razon_social' => 'X', 'ubigeo' => '200101',
-            'departamento' => 'PIURA', 'provincia' => 'PIURA', 'distrito' => 'PIURA', 'direccion' => 'X',
-        ])->assertStatus(422)->assertJsonValidationErrors('ruc');
+    public function test_only_superadmin_can_manage_panel_users(): void
+    {
+        $admin = $this->panelToken();
+        $this->withToken($admin)->getJson('/api/admin/users')->assertOk();
+        $this->withToken($admin)->postJson('/api/admin/users', [
+            'name' => 'Operador', 'email' => 'operador@test.pe',
+            'password' => 'secret123', 'password_confirmation' => 'secret123',
+        ])->assertCreated()->assertJsonPath('data.email', 'operador@test.pe');
+
+        $regular = $this->panelToken('operador@test.pe');
+        $this->withToken($regular)->getJson('/api/admin/users')->assertForbidden();
+        $this->withToken($regular)->postJson('/api/admin/users', [
+            'name' => 'Otro', 'email' => 'otro@test.pe',
+            'password' => 'secret123', 'password_confirmation' => 'secret123',
+        ])->assertForbidden();
     }
 
     public function test_catalogs_are_public(): void
