@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#071b3b">
-    <meta name="description" content="FISCORA simplifica la facturación electrónica en Perú. Emite comprobantes electrónicos e integra tu POS, ERP o sistema con SUNAT.">
-    <title>FISCORA | Facturación electrónica sin complicaciones</title>
+    <meta name="description" content="FISCORA se encarga de implementar la facturación electrónica de tu negocio y conectarla con SUNAT.">
+    <title>FISCORA | Nosotros nos encargamos de tu facturación electrónica</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -34,20 +34,20 @@
     <div class="wrap nav">
         <a class="brand" href="{{ url('/landing') }}" aria-label="FISCORA inicio"><img src="{{ asset('branding/fiscora-logo.svg') }}" alt="FISCORA Facturación Electrónica"></a>
         <nav class="navlinks" id="siteNav" aria-label="Navegación principal">
-            <a href="#solucion">Solución</a><a href="#funciones">Funciones</a><a href="#integracion">Integración</a><a href="#acompanamiento">Acompañamiento</a><a href="#preguntas">Preguntas</a>
+            <a href="#solucion">Inicio</a><a href="#funciones">Qué resolvemos</a><a href="#integracion">Cómo funciona</a><a href="#acompanamiento">Nuestro servicio</a><a href="#preguntas">Preguntas</a>
         </nav>
-        <div class="navactions"><a class="btn btn-outline" href="{{ url('/docs') }}">Documentación API</a><a class="btn btn-primary" href="{{ url('/panel') }}">Ingresar al panel <span>↗</span></a><button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button></div>
+        <div class="navactions"><a class="btn btn-primary" href="https://wa.me/51940182733?text=Hola%2C%20quiero%20orientaci%C3%B3n%20para%20implementar%20la%20facturaci%C3%B3n%20electr%C3%B3nica%20de%20mi%20negocio." target="_blank" rel="noopener">Hablemos de tu negocio <span>↗</span></a><button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button></div>
     </div>
 </header>
 <main>
     <section class="hero" id="solucion">
         <div class="wrap hero-grid">
             <div>
-                <div class="eyebrow"><i></i> Facturación electrónica para negocios y sistemas</div>
-                <h1>Facturar no debería ser <span>complicado.</span></h1>
-                <p class="hero-copy">Emite comprobantes electrónicos y conecta tu sistema con SUNAT desde una solución preparada para crecer contigo. Te acompañamos desde la configuración hasta la integración.</p>
-                <div class="hero-actions"><a class="btn btn-primary" href="{{ url('/panel') }}">Conocer el panel <span>→</span></a><a class="btn btn-white" href="#acompanamiento">Quiero asesoría de implementación</a></div>
-                <div class="hero-note"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> Tecnología e implementación con acompañamiento cercano.</div>
+                <div class="eyebrow"><i></i> Una solución integral, de principio a fin</div>
+                <h1>Tu facturación electrónica, <span>en nuestras manos.</span></h1>
+                <p class="hero-copy">Nos encargamos de implementar y poner en marcha la facturación electrónica de tu negocio. Te orientamos, realizamos la configuración y conectamos tu sistema con SUNAT para que puedas enfocarte en atender y hacer crecer tu negocio.</p>
+                <div class="hero-actions"><a class="btn btn-primary" href="https://wa.me/51940182733?text=Hola%2C%20quiero%20implementar%20la%20facturaci%C3%B3n%20electr%C3%B3nica%20de%20mi%20negocio." target="_blank" rel="noopener">Quiero implementar mi facturación <span>→</span></a><a class="btn btn-white" href="#acompanamiento">Conoce cómo te ayudamos</a></div>
+                <div class="hero-note"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> Nos ocupamos del proceso y te acompañamos en cada etapa.</div>
             </div>
             <div class="mock-wrap" aria-label="Vista ilustrativa del panel de facturación">
                 <div class="mock-glow"></div>
@@ -60,16 +60,16 @@
                         <div class="doc-row"><div class="doc-icon">B</div><div><div class="doc-name">Boleta de venta</div><div class="doc-sub">B001 · Venta mostrador</div></div><div class="status">Aceptado</div></div>
                         <div class="doc-row"><div class="doc-icon">NC</div><div><div class="doc-name">Nota de crédito</div><div class="doc-sub">FC01 · Documento relacionado</div></div><div class="status">Procesado</div></div>
                     </div>
-                    <div class="dash-panel" style="display:flex;align-items:center;justify-content:space-between"><div><div class="doc-name">Conexión de servicios</div><div class="doc-sub">Integración mediante API REST</div></div><div class="status">Disponible</div></div>
+                    <div class="dash-panel" style="display:flex;align-items:center;justify-content:space-between"><div><div class="doc-name">Conexión de servicios</div><div class="doc-sub">Conexión con tu sistema actual</div></div><div class="status">Disponible</div></div>
                 </div>
                 <div class="floating"><div class="floating-icon">✓</div><div>Documentos electrónicos<br><span style="color:#8190a3;font-weight:500">Gestión en un solo lugar</span></div></div>
             </div>
         </div>
     </section>
-    <div class="trust"><div class="wrap trust-inner"><div class="trust-item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6z"/><path d="m8.5 12 2.3 2.3 4.8-5"/></svg> Integración con SUNAT</div><div class="trust-item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h4"/></svg> API REST para tus sistemas</div><div class="trust-item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg> Comprobantes y archivos</div><div class="trust-item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s8-4 8-10V5l-8-3-8 3v6c0 6 8 10 8 10z"/><path d="m9 11 2 2 4-4"/></svg> Gestión multiempresa</div></div></div>
+    <div class="trust"><div class="wrap trust-inner"><div class="trust-item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6z"/><path d="m8.5 12 2.3 2.3 4.8-5"/></svg> Integración con SUNAT</div><div class="trust-item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h4"/></svg> Conectamos tu sistema actual</div><div class="trust-item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg> Comprobantes y archivos</div><div class="trust-item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s8-4 8-10V5l-8-3-8 3v6c0 6 8 10 8 10z"/><path d="m9 11 2 2 4-4"/></svg> Gestión multiempresa</div></div></div>
     <section class="features" id="funciones">
         <div class="wrap">
-            <div class="section-heading"><div class="section-kicker">Una solución completa</div><h2>Todo lo importante para emitir y gestionar tus comprobantes</h2><p>Una plataforma que resuelve la comunicación técnica con SUNAT y permite centralizar la operación de distintas empresas.</p></div>
+            <div class="section-heading"><div class="section-kicker">Nos ocupamos de lo importante</div><h2>La facturación de tu negocio, resuelta de principio a fin</h2><p>Nos encargamos de la parte técnica y operativa para que emitir comprobantes electrónicos sea un proceso sencillo y ordenado.</p></div>
             <div class="feature-grid">
                 <article class="feature"><div class="feature-icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v6h5M10 14h6M10 17h6"/></svg></div><h3>Emisión electrónica</h3><p>Factura, boleta, notas de crédito y débito, con envío y consulta del estado ante SUNAT.</p></article>
                 <article class="feature"><div class="feature-icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4zM8 9h8M8 13h5M8 17h3"/></svg></div><h3>Documentos y archivos</h3><p>Acceso a XML firmado, CDR y representación PDF en formato A4 o ticket.</p></article>
@@ -82,13 +82,15 @@
     </section>
     <section id="integracion">
         <div class="wrap docs-grid">
-            <div class="docs-copy"><div class="section-kicker">Conecta lo que ya utilizas</div><h2>Tu sistema vende. FISCORA se encarga de la emisión.</h2><p>La API REST permite conectar tu punto de venta, ERP, ecommerce o aplicación propia sin tener que desarrollar desde cero toda la comunicación con SUNAT.</p>
-                <ul class="check-list"><li><span class="check">✓</span><span>Integración mediante solicitudes HTTP y respuestas JSON.</span></li><li><span class="check">✓</span><span>Credenciales independientes por empresa y tokens revocables.</span></li><li><span class="check">✓</span><span>Documentación técnica y ejemplos para acelerar el desarrollo.</span></li><li><span class="check">✓</span><span>Consulta de documentos, estados y archivos emitidos.</span></li></ul>
-                <a class="btn btn-primary" href="{{ url('/docs') }}">Revisar documentación API ↗</a>
+            <div class="docs-copy"><div class="section-kicker">Tú cuéntanos qué necesitas</div><h2>Nosotros nos encargamos de hacerlo funcionar.</h2><p>Si ya utilizas un punto de venta, ERP, ecommerce o sistema propio, revisamos cómo conectarlo con la facturación electrónica. Si todavía no tienes uno, te orientamos para definir el camino adecuado.</p>
+                <ul class="check-list"><li><span class="check">✓</span><span>Evaluamos tu negocio y la forma en que trabajas actualmente.</span></li><li><span class="check">✓</span><span>Preparamos la configuración necesaria para emitir comprobantes.</span></li><li><span class="check">✓</span><span>Realizamos la conexión de tu sistema con SUNAT.</span></li><li><span class="check">✓</span><span>Probamos el proceso y te acompañamos durante la puesta en marcha.</span></li></ul>
+                <a class="btn btn-primary" href="https://wa.me/51940182733?text=Hola%2C%20quiero%20que%20me%20orienten%20sobre%20la%20implementaci%C3%B3n%20de%20facturaci%C3%B3n%20electr%C3%B3nica." target="_blank" rel="noopener">Cuéntanos qué necesitas ↗</a>
             </div>
-            <div class="code-card"><div class="code-top"><div class="dots"><i></i><i></i><i></i></div><span>Ejemplo de integración · JSON</span><span>POST</span></div>
-                <div class="code-body"><span class="code-comment">// Emite una factura desde tu sistema</span><br><span class="code-key">POST</span> /api/v1/invoices<br><br>{<br>&nbsp; <span class="code-key">"serie"</span>: <span class="code-string">"F001"</span>,<br>&nbsp; <span class="code-key">"cliente"</span>: {<br>&nbsp;&nbsp;&nbsp; <span class="code-key">"tipo_doc"</span>: <span class="code-string">"6"</span>,<br>&nbsp;&nbsp;&nbsp; <span class="code-key">"num_doc"</span>: <span class="code-string">"20100047218"</span>,<br>&nbsp;&nbsp;&nbsp; <span class="code-key">"razon_social"</span>: <span class="code-string">"EMPRESA CLIENTE SAC"</span><br>&nbsp; },<br>&nbsp; <span class="code-key">"items"</span>: [{<br>&nbsp;&nbsp;&nbsp; <span class="code-key">"descripcion"</span>: <span class="code-string">"Servicio"</span>,<br>&nbsp;&nbsp;&nbsp; <span class="code-key">"cantidad"</span>: <span class="code-number">1</span>,<br>&nbsp;&nbsp;&nbsp; <span class="code-key">"precio_unitario"</span>: <span class="code-number">118.00</span><br>&nbsp; }]<br>}<br><br><span class="code-comment">// Respuesta: estado, número, XML, CDR y PDF</span></div>
-                <div class="code-footer">Ejemplo ilustrativo. Requiere token de empresa y configuración previa.</div>
+            <div class="support-panel"><h3>Así trabajamos contigo</h3>
+                <div class="support-step"><div class="step-no">01</div><div><strong>Escuchamos tus necesidades</strong><span>Conocemos tu negocio, tu sistema y cómo realizas actualmente tus ventas.</span></div></div>
+                <div class="support-step"><div class="step-no">02</div><div><strong>Preparamos la solución</strong><span>Definimos la configuración y los requisitos para tu operación.</span></div></div>
+                <div class="support-step"><div class="step-no">03</div><div><strong>Implementamos y conectamos</strong><span>Nos ocupamos de la integración y de validar la emisión de tus comprobantes.</span></div></div>
+                <div class="support-step"><div class="step-no">04</div><div><strong>Te acompañamos</strong><span>Te brindamos orientación y soporte durante el uso de la solución.</span></div></div>
             </div>
         </div>
     </section>
@@ -100,7 +102,7 @@
                 <div class="support-step"><div class="step-no">03</div><div><strong>Integramos y probamos</strong><span>Conectamos tu POS, ERP o aplicación y validamos el flujo en pruebas.</span></div></div>
                 <div class="support-step"><div class="step-no">04</div><div><strong>Te acompañamos</strong><span>Soporte técnico para resolver dudas y mantener la integración operativa.</span></div></div>
             </div>
-            <div class="support-copy"><div class="section-kicker">No tienes que resolverlo solo</div><h2>La tecnología debe acercarte soluciones, no más complicaciones.</h2><p>Sabemos que implementar facturación electrónica puede sentirse técnico, confuso y costoso. Por eso ofrecemos orientación clara, implementación según tu escenario y soporte cercano, sin procesos innecesariamente complejos.</p><p>Si ya tienes un sistema, evaluamos cómo conectarlo. Si estás empezando, te ayudamos a entender qué necesitas antes de invertir.</p><a class="btn btn-primary" href="https://wa.me/51940182733?text=Hola%2C%20quisiera%20recibir%20orientaci%C3%B3n%20sobre%20FISCORA%20y%20la%20implementaci%C3%B3n%20de%20facturaci%C3%B3n%20electr%C3%B3nica." target="_blank" rel="noopener">Conversar sobre mi proyecto ↗</a></div>
+            <div class="support-copy"><div class="section-kicker">Un equipo que te acompaña</div><h2>La solución la ponemos nosotros. Tú enfócate en tu negocio.</h2><p>No necesitas dominar términos técnicos ni encargarte de procesos complejos. Te explicamos cada paso con claridad y nos ocupamos de la implementación de acuerdo con las necesidades de tu negocio.</p><p>Desde la primera evaluación hasta la puesta en marcha, tendrás un equipo que te orienta y te acompaña.</p><a class="btn btn-primary" href="https://wa.me/51940182733?text=Hola%2C%20quisiera%20recibir%20orientaci%C3%B3n%20sobre%20FISCORA%20y%20la%20implementaci%C3%B3n%20de%20facturaci%C3%B3n%20electr%C3%B3nica." target="_blank" rel="noopener">Conversar sobre mi proyecto ↗</a></div>
         </div>
     </section>
     <section class="types">
@@ -109,19 +111,19 @@
         </div>
     </section>
     <section class="faq" id="preguntas">
-        <div class="wrap"><div class="section-heading"><div class="section-kicker">Preguntas frecuentes</div><h2>Antes de comenzar</h2><p>Resolvemos algunas dudas habituales sobre la plataforma y su implementación.</p></div>
+        <div class="wrap"><div class="section-heading"><div class="section-kicker">Preguntas frecuentes</div><h2>Queremos que tengas todo claro</h2><p>Estas son algunas dudas habituales antes de implementar la facturación electrónica.</p></div>
             <div class="faq-list">
-                <details class="faq-item"><summary>¿FISCORA es un sistema de ventas o una API?</summary><p>FISCORA ofrece una API REST de facturación electrónica y un panel web para administrar empresas, certificados, series y credenciales. Puede integrarse con un POS, ERP, ecommerce o aplicación existente.</p></details>
-                <details class="faq-item"><summary>¿Puedo conectarlo a mi sistema actual?</summary><p>Sí. Si tu sistema puede realizar solicitudes HTTP y trabajar con JSON, podemos revisar su arquitectura y evaluar la integración.</p></details>
-                <details class="faq-item"><summary>¿Necesito tener certificado digital y clave SOL?</summary><p>Para operar en producción se requiere la configuración correspondiente de SUNAT, incluyendo certificado digital y credenciales autorizadas. Te orientamos sobre los requisitos y el proceso.</p></details>
-                <details class="faq-item"><summary>¿Me ayudan con la configuración y la integración?</summary><p>Sí. Podemos acompañarte en la evaluación, configuración inicial, conexión con tu sistema y pruebas. El alcance se define según las características de tu negocio o proyecto.</p></details>
+                <details class="faq-item"><summary>¿Tengo que saber de programación?</summary><p>No. Nuestro equipo se encarga de la parte técnica y te orienta durante el proceso. Si ya utilizas un sistema de ventas o gestión, revisamos cómo conectarlo.</p></details>
+                <details class="faq-item"><summary>¿Pueden trabajar con el sistema que ya utilizo?</summary><p>Podemos evaluar tu punto de venta, ERP, ecommerce o aplicación actual para determinar la mejor forma de conectarlo con la facturación electrónica.</p></details>
+                <details class="faq-item"><summary>¿Qué necesito para comenzar?</summary><p>Primero conversamos sobre tu negocio y cómo realizas tus ventas. Luego te indicamos los requisitos necesarios, como los datos de tu empresa y la configuración tributaria correspondiente.</p></details>
+                <details class="faq-item"><summary>¿Ustedes realizan la implementación?</summary><p>Sí. Nos encargamos de la configuración, integración y pruebas según las características de tu negocio. Te acompañamos durante la puesta en marcha.</p></details>
                 <details class="faq-item"><summary>¿La plataforma reemplaza a mi contador?</summary><p>No. FISCORA es una solución tecnológica para emitir y gestionar comprobantes electrónicos; no sustituye la asesoría contable ni tributaria de un profesional.</p></details>
             </div>
         </div>
     </section>
-    <section class="cta"><div class="wrap"><div class="cta-box"><div class="cta-copy"><h2>Hablemos de cómo simplificar tu facturación.</h2><p>Cuéntanos qué sistema utilizas o qué necesitas implementar. Te ayudaremos a identificar el camino más práctico.</p></div><div class="cta-actions"><a class="btn btn-white" href="https://wa.me/51940182733?text=Hola%2C%20quiero%20conocer%20FISCORA%20y%20recibir%20asesor%C3%ADa%20para%20mi%20negocio." target="_blank" rel="noopener">Solicitar orientación ↗</a><a class="btn" style="border-color:rgba(255,255,255,.35);color:#fff" href="{{ url('/panel') }}">Ingresar al panel</a></div></div></div></section>
+    <section class="cta"><div class="wrap"><div class="cta-box"><div class="cta-copy"><h2>Da el siguiente paso. Nosotros te ayudamos.</h2><p>Cuéntanos cómo funciona tu negocio y qué necesitas. Nos encargaremos de orientarte para implementar una solución de facturación electrónica adecuada.</p></div><div class="cta-actions"><a class="btn btn-white" href="https://wa.me/51940182733?text=Hola%2C%20quiero%20implementar%20la%20facturaci%C3%B3n%20electr%C3%B3nica%20en%20mi%20negocio." target="_blank" rel="noopener">Quiero comenzar ↗</a><a class="btn" style="border-color:rgba(255,255,255,.35);color:#fff" href="{{ url('/panel') }}">Ingresar al panel</a></div></div></div></section>
 </main>
-<footer><div class="wrap"><div class="footer-top"><div class="footer-brand"><img src="{{ asset('branding/fiscora-logo-white.svg') }}" alt="FISCORA"><p>Facturación electrónica e integración para tu negocio.</p></div><div class="footer-links"><a href="#solucion">Inicio</a><a href="#funciones">Funciones</a><a href="#acompanamiento">Acompañamiento</a><a href="{{ url('/docs') }}">Documentación API</a><a href="{{ url('/panel') }}">Panel de acceso</a></div></div><div class="footer-bottom"><span>© {{ date('Y') }} FISCORA. Todos los derechos reservados.</span><span>Una solución tecnológica para simplificar tu facturación.</span></div></div></footer>
+<footer><div class="wrap"><div class="footer-top"><div class="footer-brand"><img src="{{ asset('branding/fiscora-logo-white.svg') }}" alt="FISCORA"><p>Implementación y acompañamiento en facturación electrónica.</p></div><div class="footer-links"><a href="#solucion">Inicio</a><a href="#funciones">Funciones</a><a href="#acompanamiento">Acompañamiento</a><a href="{{ url('/panel') }}">Acceso para clientes</a></div></div><div class="footer-bottom"><span>© {{ date('Y') }} FISCORA. Todos los derechos reservados.</span><span>Nos encargamos de tu facturación electrónica.</span></div></div></footer>
 <script>
     const menuButton = document.getElementById('menuToggle');
     const siteNav = document.getElementById('siteNav');
