@@ -112,6 +112,7 @@ button,input,select,textarea{max-width:100%}
  .btn-primary:hover,.company-card:hover{transform:none}
 }
 
+.auth-pending #loginScreen,.auth-pending #app{visibility:hidden}
 </style>
 </head>
 <body>
@@ -143,6 +144,7 @@ button,input,select,textarea{max-width:100%}
 </div>
 <div id="modalRoot"></div><div id="toastRoot"></div>
 <script>
+document.documentElement.classList.add('auth-pending');
 const API = @json(url('/api'));
 const DOCS = @json(url('/docs'));
 const VALID_PAGES=['dashboard','companies','company','issue','documents','summaries','voided','despatches','users'];
@@ -156,8 +158,8 @@ const dateNow = () => new Date().toISOString().slice(0,10);
 function toast(message,error=false){const root=$('#toastRoot');root.innerHTML='<div class="toast '+(error?'error':'')+'">'+esc(message)+'</div>';setTimeout(()=>root.innerHTML='',4200)}
 function apiError(data){if(data?.errors){return Object.entries(data.errors).map(([k,v])=>k+': '+(Array.isArray(v)?v.join(', '):v)).join(' · ')}return data?.message||'No se pudo completar la operación.'}
 async function api(path,options={}){const companyId=options.companyId;delete options.companyId;const headers={'Accept':'application/json',...(options.headers||{})};const companyTokenKey=companyId?'fe_company_token_'+companyId:null;const activeToken=companyId?sessionStorage.getItem(companyTokenKey):state.token;if(companyId&&!activeToken)throw new Error('Esta empresa no tiene un token de integración vinculado. Ve a Empresas → Tokens API y vincula o genera su token.');if(activeToken)headers.Authorization='Bearer '+activeToken;if(options.body && !(options.body instanceof FormData)){headers['Content-Type']='application/json';options.body=JSON.stringify(options.body)}const response=await fetch(API+path,{...options,headers});const type=response.headers.get('content-type')||'';if(!type.includes('application/json')){if(!response.ok)throw new Error('Error HTTP '+response.status);return response}const data=await response.json();if(response.status===401){if(companyId){sessionStorage.removeItem(companyTokenKey);throw new Error('El token de integración de esta empresa venció o fue revocado. El panel sigue conectado; vincula un token vigente en Empresas → Tokens API.')}logout(false,false);throw new Error('La sesión del administrador expiró. Ingresa nuevamente.')}if(!response.ok||data.success===false)throw new Error(apiError(data));return data}
-function showLogin(){ $('#loginScreen').classList.remove('hidden');$('#app').classList.add('hidden')}
-function showApp(){ $('#loginScreen').classList.add('hidden');$('#app').classList.remove('hidden');$('#usersNav').classList.toggle('hidden',!isSuperAdmin())}
+function showLogin(){document.documentElement.classList.remove('auth-pending');$('#loginScreen').classList.remove('hidden');$('#app').classList.add('hidden')}
+function showApp(){document.documentElement.classList.remove('auth-pending');$('#loginScreen').classList.add('hidden');$('#app').classList.remove('hidden');$('#usersNav').classList.toggle('hidden',!isSuperAdmin())}
 function isSuperAdmin(){return String(state.user?.email||'').trim().toLowerCase()==='peru.dev3@gmail.com'}
 function logout(notify=true,clearCompanyTokens=true){state.token='';state.user=null;state.page='dashboard';state.selected=null;state.selectedCompanyId='';state.companyTab='profile';sessionStorage.removeItem('fe_panel_token');sessionStorage.removeItem('fe_panel_page');sessionStorage.removeItem('fe_panel_company');sessionStorage.removeItem('fe_panel_company_tab');if(clearCompanyTokens){for(let i=sessionStorage.length-1;i>=0;i--){const key=sessionStorage.key(i);if(key&&key.startsWith('fe_company_token_'))sessionStorage.removeItem(key)}}showLogin();if(notify)toast('Sesión cerrada.')}
 async function login(email,password){const res=await api('/auth/login',{method:'POST',body:{email,password,device:'Panel web'}});state.token=res.data.token;sessionStorage.setItem('fe_panel_token',state.token);state.user=res.data.user;await boot()}
