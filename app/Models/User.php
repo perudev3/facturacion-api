@@ -24,7 +24,9 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
-            'password' => 'hashed',\n            'plan_starts_at' => 'datetime',\n            'plan_ends_at' => 'datetime',
+            'password' => 'hashed',
+            'plan_starts_at' => 'datetime',
+            'plan_ends_at' => 'datetime',
         ];
     }
 
