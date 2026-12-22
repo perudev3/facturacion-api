@@ -7,7 +7,6 @@ use App\Models\Company;
 use App\Models\PlanUsage;
 use App\Models\User;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\DB;
 
 class PlanUsageService
 {
@@ -25,7 +24,7 @@ class PlanUsageService
             return;
         }
 
-        if (! $plan->active || ($user->plan_ends_at && $user->plan_ends_at->isPast())) {
+        if (! $plan->active || ($user->plan_starts_at && $user->plan_starts_at->isFuture()) || ($user->plan_ends_at && $user->plan_ends_at->isPast())) {
             throw new BillingException('El plan de esta cuenta no está activo. Contacta con FISCORA.', [
                 'code' => 'PLAN_INACTIVE',
             ], 403);
@@ -74,7 +73,7 @@ class PlanUsageService
                 'used' => $used,
                 'remaining' => $limit === null ? null : max(0, $limit - $used),
             ],
-            'plan_active' => ! $plan || ($plan->active && (! $user->plan_ends_at || ! $user->plan_ends_at->isPast())),
+            'plan_active' => ! $plan || ($plan->active && (! $user->plan_starts_at || ! $user->plan_starts_at->isFuture()) && (! $user->plan_ends_at || ! $user->plan_ends_at->isPast())),
         ];
     }
 }
