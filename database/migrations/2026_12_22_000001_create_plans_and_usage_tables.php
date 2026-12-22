@@ -14,7 +14,6 @@ return new class extends Migration
             $table->string('slug')->unique();
             $table->text('description')->nullable();
             $table->unsignedInteger('monthly_documents_limit')->nullable();
-            $table->unsignedInteger('monthly_despatches_limit')->nullable();
             $table->decimal('price', 10, 2)->default(0);
             $table->char('currency', 3)->default('PEN');
             $table->boolean('active')->default(true);
