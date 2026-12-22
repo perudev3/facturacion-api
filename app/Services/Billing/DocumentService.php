@@ -23,7 +23,7 @@ class DocumentService
 
     public function __construct(
         private readonly SeriesResolver $series,
-        private readonly SunatService $sunat,
+        private readonly SunatService $sunat,\n        private readonly PlanUsageService $planUsage,
     ) {}
 
     public function issue(Company $company, DocumentType $type, array $data): Document
@@ -50,7 +50,7 @@ class DocumentService
             throw new BillingException('Las facturas requieren un cliente con RUC (tipo_doc 6), salvo operaciones de exportación.');
         }
 
-        $document = DB::transaction(function () use ($company, $type, $data, $calc, $totals, $issueDate, $currency, $client, $affected, $detraction, $payment, $operationType) {
+        $document = DB::transaction(function () use ($company, $type, $data, $calc, $totals, $issueDate, $currency, $client, $affected, $detraction, $payment, $operationType) {\n            $this->planUsage->consumeDocument($company);
             $series = $this->series->next(
                 $company,
                 $type,
