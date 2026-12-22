@@ -6,7 +6,7 @@ use App\Http\Controllers\Api\CatalogController;
 use App\Http\Controllers\Api\CertificateController;
 use App\Http\Controllers\Api\CompanyController;
 use App\Http\Controllers\Api\CompanyProfileController;
-use App\Http\Controllers\Api\CompanyTokenController;
+use App\Http\Controllers\Api\CompanyTokenController;\nuse App\Http\Controllers\Api\PlanController;\nuse App\Http\Controllers\Api\PlanUsageController;
 use App\Http\Controllers\Api\DespatchController;
 use App\Http\Controllers\Api\DocumentController;
 use App\Http\Controllers\Api\SaleDocumentController;
@@ -40,7 +40,7 @@ Route::middleware(['auth:sanctum', 'panel'])->group(function () {
     Route::middleware('superadmin')->prefix('admin')->group(function () {
         Route::get('users', [AuthController::class, 'index']);
         Route::post('users', [AuthController::class, 'store']);
-        Route::put('users/{user}/password', [AuthController::class, 'updatePanelUser']);
+        Route::put('users/{user}/password', [AuthController::class, 'updatePanelUser']);\n        Route::get('plans', [PlanController::class, 'index']);\n        Route::post('plans', [PlanController::class, 'store']);\n        Route::put('plans/{plan}', [PlanController::class, 'update']);\n        Route::delete('plans/{plan}', [PlanController::class, 'destroy']);\n        Route::put('users/{user}/plan', [PlanController::class, 'assign']);
     });
 
     Route::apiResource('companies', CompanyController::class);
@@ -70,7 +70,7 @@ Route::middleware(['auth:sanctum', 'panel'])->group(function () {
 |--------------------------------------------------------------------------
 */
 Route::prefix('v1')->middleware(['auth:sanctum', 'company', 'throttle:120,1'])->group(function () {
-    Route::get('company', [CompanyProfileController::class, 'show']);
+    Route::get('company', [CompanyProfileController::class, 'show']);\n    Route::get('usage', [PlanUsageController::class, 'show']);
 
     // Emisión
     Route::post('invoices', [SaleDocumentController::class, 'invoice'])->name('invoices.store');
