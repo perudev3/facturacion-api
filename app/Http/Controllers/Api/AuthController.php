@@ -41,6 +41,8 @@ class AuthController extends Controller
             'plan_id' => ['required', 'integer', 'exists:plans,id'],
         ]);
 
+        abort_unless(Plan::whereKey($data['plan_id'])->where('active', true)->exists(), 422, 'El plan seleccionado no está activo.');
+
         $user = User::create($data);
 
         return $this->ok($user->only('id', 'name', 'email', 'plan_id', 'created_at'), 'Usuario del panel creado correctamente.', 201);
