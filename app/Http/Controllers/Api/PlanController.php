@@ -75,6 +75,9 @@ class PlanController extends Controller
             'plan_ends_at' => $data['ends_at'] ?? null,
         ])->save();
 
-        return $this->ok([\n            'user' => $user->only('id', 'name', 'email', 'plan_id', 'plan_starts_at', 'plan_ends_at'),\n            'plan' => $plan,\n        ], 'Plan asignado correctamente.');
+        return $this->ok([
+            'user' => $user->only('id', 'name', 'email', 'plan_id', 'plan_starts_at', 'plan_ends_at'),
+            'plan' => $plan,
+        ], 'Plan asignado correctamente.');
     }
 }
