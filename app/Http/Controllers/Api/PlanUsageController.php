@@ -10,6 +10,6 @@ class PlanUsageController extends Controller
 {
     public function show(Request $request, PlanUsageService $usage)
     {
-        return $this->ok($usage->summary($request->user()));
+        return $this->ok($usage->summary($request->user()->user));
     }
 }
