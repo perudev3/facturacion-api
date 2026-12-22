@@ -37,11 +37,12 @@ class AuthController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'plan_id' => ['nullable', 'integer', 'exists:plans,id'],
         ]);
 
         $user = User::create($data);
 
-        return $this->ok($user->only('id', 'name', 'email', 'created_at'), 'Usuario del panel creado correctamente.', 201);
+        return $this->ok($user->only('id', 'name', 'email', 'plan_id', 'created_at'), 'Usuario del panel creado correctamente.', 201);
     }
 
     public function updatePanelUser(Request $request, User $user)
