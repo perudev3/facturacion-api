@@ -28,7 +28,7 @@ class AuthController extends Controller
 
     public function index()
     {
-        return $this->ok(User::query()->select('id', 'name', 'email', 'created_at')->latest()->get());
+        return $this->ok(User::query()->with('plan')->select('id', 'name', 'email', 'plan_id', 'plan_starts_at', 'plan_ends_at', 'created_at')->latest()->get());
     }
 
     public function store(Request $request)
