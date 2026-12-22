@@ -13,7 +13,7 @@ class PanelTest extends TestCase
 
     private function panelToken(string $email = 'peru.dev3@gmail.com'): string
     {
-        $user = User::factory()->create(['email' => $email]);
+        $user = User::firstOrCreate(['email' => $email], ['name' => 'Test User', 'password' => 'secret123']);
         return $user->createToken('panel', ['panel'])->plainTextToken;
     }
 
