@@ -65,7 +65,6 @@ class PlanUsageService
                 'slug' => $plan->slug,
                 'active' => $plan->active,
                 'monthly_documents_limit' => $limit,
-                'monthly_despatches_limit' => $plan->monthly_despatches_limit,
             ] : null,
             'period_start' => $period,
             'documents' => [
