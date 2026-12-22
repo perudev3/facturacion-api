@@ -22,7 +22,6 @@ class PlanController extends Controller
             'slug' => ['required', 'alpha_dash', 'max:100', 'unique:plans,slug'],
             'description' => ['nullable', 'string', 'max:1000'],
             'monthly_documents_limit' => ['nullable', 'integer', 'min:1'],
-            'monthly_despatches_limit' => ['nullable', 'integer', 'min:1'],
             'price' => ['required', 'numeric', 'min:0'],
             'currency' => ['required', 'string', 'size:3'],
             'active' => ['sometimes', 'boolean'],
