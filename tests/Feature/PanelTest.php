@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Models\User;
+use App\Models\User;\nuse App\Models\Plan;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -28,7 +28,7 @@ class PanelTest extends TestCase
     {
         $admin = $this->panelToken();
         $this->withToken($admin)->getJson('/api/admin/users')->assertOk();
-        $this->withToken($admin)->postJson('/api/admin/users', [
+        $plan = Plan::create(['name' => 'Inicial', 'slug' => 'inicial', 'monthly_documents_limit' => 100, 'price' => 29, 'currency' => 'PEN', 'active' => true]);\n        $this->withToken($admin)->postJson('/api/admin/users', [
             'name' => 'Operador', 'email' => 'operador@test.pe',
             'password' => 'secret123', 'password_confirmation' => 'secret123',
         ])->assertCreated()->assertJsonPath('data.email', 'operador@test.pe');
